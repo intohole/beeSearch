@@ -1,0 +1,48 @@
+{
+  "app": {
+    "name": "BeeSearch",
+    "version": "1.0.0",
+    "debug": false,
+    "host": "0.0.0.0",
+    "port": 8201,
+    "reload": false
+  },
+  "search": {
+    "index_dir": "indexdir",
+    "write_batch_size": 100,
+    "max_results": 1000,
+    "default_per_page": 10,
+    "max_per_page": 100
+  },
+  "analyzer": {
+    "type": "local",  
+    "remote_service": {
+      "base_url": "http://127.0.0.1:8000",
+      "timeout": 30,
+      "max_retries": 3,
+      "retry_delay": 1.0
+    },
+    "fallback": {
+      "type": "local",
+      "use_jieba": true,
+      "use_stop_words": true
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": {
+      "enabled": false,
+      "path": "logs/app.log",
+      "max_size": "10MB",
+      "backup_count": 5
+    }
+  },
+  "cors": {
+    "enabled": true,
+    "allow_origins": ["*"],
+    "allow_credentials": true,
+    "allow_methods": ["*"],
+    "allow_headers": ["*"]
+  }
+}

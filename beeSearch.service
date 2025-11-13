@@ -1,0 +1,27 @@
+[Unit]
+Description=BeeSearch API Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/beeSearch
+Environment=PATH=/opt/beeSearch/venv/bin
+Environment=PORT=8201
+ExecStart=/opt/beeSearch/venv/bin/python main.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/beeSearch/service.log
+StandardError=append:/var/log/beeSearch/error.log
+
+# 进程管理
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# 资源限制
+LimitNOFILE=65536
+LimitNPROC=32768
+
+[Install]
+WantedBy=multi-user.target
